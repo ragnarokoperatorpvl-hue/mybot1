@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Меню бота</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      background: #111;
+      color: #ffcc00;
+      margin: 0;
+      padding: 40px;
+    }
+    button {
+      background: #ffcc00;
+      border: none;
+      color: #111;
+      padding: 15px 25px;
+      margin: 10px;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 80%;
+      max-width: 300px;
+    }
+    .section { display: none; }
+    .active { display: block; }
+    .back {
+      background: none;
+      border: 1px solid #ffcc00;
+      color: #ffcc00;
+    }
+  </style>
+</head>
+<body>
+  <h1>📚 Образовательное меню</h1>
+
+  <!-- Главная -->
+  <div id="main" class="section active">
+    <button onclick="openSection('psychology')">🧠 Психология</button>
+    <button onclick="openSection('pedagogy')">📘 Педагогика</button>
+    <button onclick="openSection('sites')">🌐 Полезные сайты</button>
+  </div>
+
+  <!-- Психология -->
+  <div id="psychology" class="section">
+    <h2>🧠 Психология</h2>
+    <button onclick="openSub('psych1')">Теория личности</button>
+    <button onclick="openSub('psych2')">Психология общения</button>
+    <button onclick="backTo('main')" class="back">⬅ Назад</button>
+  </div>
+
+  <!-- Педагогика -->
+  <div id="pedagogy" class="section">
+    <h2>📘 Педагогика</h2>
+    <button onclick="openSub('ped1')">Методы обучения</button>
+    <button onclick="openSub('ped2')">Педагогическая психология</button>
+    <button onclick="backTo('main')" class="back">⬅ Назад</button>
+  </div>
+
+  <!-- Полезные сайты -->
+  <div id="sites" class="section">
+    <h2>🌐 Полезные сайты</h2>
+    <button onclick="openSub('site1')">Образовательные ресурсы</button>
+    <button onclick="openSub('site2')">Тесты и материалы</button>
+    <button onclick="backTo('main')" class="back">⬅ Назад</button>
+  </div>
+
+  <!-- Подразделы -->
+  <div id="psych1" class="section">
+    <h2>🧩 Теория личности</h2>
+    <p>Материалы по психологии личности...</p>
+    <button onclick="backTo('psychology')" class="back">⬅ Назад</button>
+  </div>
+
+  <div id="psych2" class="section">
+    <h2>💬 Психология общения</h2>
+    <p>Раздел о межличностных отношениях...</p>
+    <button onclick="backTo('psychology')" class="back">⬅ Назад</button>
+  </div>
+
+  <div id="ped1" class="section">
+    <h2>📖 Методы обучения</h2>
+    <p>Интерактивные, традиционные и современные методы...</p>
+    <button onclick="backTo('pedagogy')" class="back">⬅ Назад</button>
+  </div>
+
+  <div id="ped2" class="section">
+    <h2>🧩 Педагогическая психология</h2>
+    <p>Влияние обучения на развитие личности...</p>
+    <button onclick="backTo('pedagogy')" class="back">⬅ Назад</button>
+  </div>
+
+  <div id="site1" class="section">
+    <h2>🌍 Образовательные ресурсы</h2>
+    <p><a href="https://www.khanacademy.org" target="_blank">Khan Academy</a></p>
+    <p><a href="https://www.coursera.org" target="_blank">Coursera</a></p>
+    <button onclick="backTo('sites')" class="back">⬅ Назад</button>
+  </div>
+
+  <div id="site2" class="section">
+    <h2>🧠 Тесты и материалы</h2>
+    <p><a href="https://psytests.org" target="_blank">Психологические тесты</a></p>
+    <p><a href="https://studfile.net" target="_blank">Учебные материалы</a></p>
+    <button onclick="backTo('sites')" class="back">⬅ Назад</button>
+  </div>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    function openSection(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+    function openSub(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+    function backTo(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+  </script>
+</body>
+</html>
